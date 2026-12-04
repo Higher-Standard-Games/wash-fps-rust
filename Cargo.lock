@@ -2632,9 +2632,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkg-config"
@@ -3262,7 +3262,7 @@ dependencies = [
 [[package]]
 name = "shagger"
 version = "0.0.1"
-source = "git+https://github.com/Higher-Standard-Games/shagger?rev=0c1a1fa8b72728b9323f61affa588cd5ef5aa7b0#0c1a1fa8b72728b9323f61affa588cd5ef5aa7b0"
+source = "git+https://github.com/Higher-Standard-Games/shagger?rev=a665b5b6bd8343ead27706dfaaef7f982bc1c122#a665b5b6bd8343ead27706dfaaef7f982bc1c122"
 dependencies = [
  "block_compression",
  "bytemuck",
@@ -3302,7 +3302,7 @@ dependencies = [
 [[package]]
 name = "shagger_shared"
 version = "0.0.1"
-source = "git+https://github.com/Higher-Standard-Games/shagger?rev=0c1a1fa8b72728b9323f61affa588cd5ef5aa7b0#0c1a1fa8b72728b9323f61affa588cd5ef5aa7b0"
+source = "git+https://github.com/Higher-Standard-Games/shagger?rev=a665b5b6bd8343ead27706dfaaef7f982bc1c122#a665b5b6bd8343ead27706dfaaef7f982bc1c122"
 dependencies = [
  "flate2",
 ]
@@ -3967,7 +3967,7 @@ dependencies = [
 
 [[package]]
 name = "washoi"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "base64",
  "flate2",
@@ -3984,7 +3984,7 @@ dependencies = [
 
 [[package]]
 name = "washoi_movement"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "shagger_shared",
 ]

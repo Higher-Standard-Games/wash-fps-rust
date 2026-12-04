@@ -2761,6 +2761,19 @@ whole areas rather than single items. 0.2.0 closes them in two steps.
 
 ## 24. Progress log
 
+### 1.0.4: no hang on Direct3D 12 (December 4, 2026)
+
+On Windows the game hung, "not responding", as a match's map loaded. The
+first texture upload builds `block_compression`'s BC7 compute pipelines,
+and wgpu compiles their HLSL with FXC (`d3dcompiler_47.dll`) on DX12:
+on the owner's PC it ran over five minutes and 2.5 GB on the main thread
+without finishing. The headless lobby path draws no map and never hit it.
+shagger now keeps textures RGBA8 on DX12 unless `r_texture_compression`
+is 2, as on a software renderer; Vulkan and Metal still compress. Confirmed
+on the owner's PC with `r_texture_compression 0` on DX12: the match loads
+and plays. Shipping DXC (`static-dxc`) or building the compressor off the
+main thread would bring BC7 back to Windows; neither is in this release.
+
 ### 1.0.3: dropped weapons from the server (November 22, 2026)
 
 The version is `1.0.3`, built from main after 1.0.2 to go out with the web

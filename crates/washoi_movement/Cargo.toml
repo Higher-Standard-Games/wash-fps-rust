@@ -2,7 +2,7 @@
 name = "washoi_movement"
 description = "Washoi's movement simulation, headless: what the server and the client predict, for bots and servers too."
 license = "MIT"
-version = "1.0.3"
+version = "1.0.4"
 publish = false
 edition = "2024"
 rust-version = "1.95"
