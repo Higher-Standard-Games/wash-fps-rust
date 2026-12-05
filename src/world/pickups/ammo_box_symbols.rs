@@ -5,6 +5,7 @@
 //! so they turn, bob and hide with it. Here they are one model of four
 //! quads in the box's own space, drawn under the box's matrix.
 
+use crate::world::model_material::model_material;
 use shagger::babylon::materials::standard_material::{StandardMaterialParams, TextureUse};
 use shagger::loader::model::gltf_model::{AlphaMode, GltfModel, ModelMaterial, ModelPrimitive, Skeleton};
 use shagger::loader::texture::DecodedTexture;
@@ -127,18 +128,10 @@ pub fn ammo_box_symbols(box_model: &GltfModel, symbol: &DecodedTexture) -> Optio
     Some(GltfModel {
         primitives,
         materials: vec![ModelMaterial {
-            name: format!("ammo_symbol_{}", symbol.path),
-            base_color: [1.0; 4],
             base_color_image: Some(0),
             metallic: 0.0,
-            roughness: 1.0,
-            metallic_roughness_image: None,
-            normal_image: None,
-            emissive: [0.0; 3],
-            emissive_image: None,
             alpha_mode: AlphaMode::Blend,
-            alpha_cutoff: 0.5,
-            double_sided: false,
+            ..model_material(format!("ammo_symbol_{}", symbol.path))
         }],
         images: vec![image],
         attachment_points: Default::default(),

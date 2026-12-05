@@ -74,6 +74,35 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
       - run: cargo test
 
+  # The same against the engine's staging branch, where engine changes land
+  # first (other games build on SHAGGER too), so a break shows up before it
+  # reaches main.
+  engine-staging:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Higher-Standard-Games/shagger
+          # The path the workspace already excludes.
+          path: shagger-main
+          ref: staging
+      - name: Use the checked-out engine
+        run: |
+          mkdir -p .cargo
+          cat > .cargo/config.toml <<'TOML'
+          [patch."https://github.com/Higher-Standard-Games/shagger"]
+          shagger = { path = "shagger-main/crates/shagger" }
+          shagger_shared = { path = "shagger-main/crates/shagger_shared" }
+          TOML
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      # cpal's ALSA backend (RUST.md 22.7) links libasound.
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
+      - run: cargo test
+
   # Movement on the shipped maps: downloads them from the published data
   # (tools/fetch_maps.sh) and replays tests/golden/movement_maps.json. A map
   # update on the servers fails this job until the vectors are regenerated.

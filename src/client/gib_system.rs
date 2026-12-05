@@ -8,8 +8,9 @@
 //! here every shard is a draw of one tetrahedron, uploaded twice (opaque,
 //! and blended for the fade), tinted and lit per draw.
 
+use crate::world::model_material::model_material;
 use shagger::babylon::materials::standard_material::StandardMaterialParams;
-use shagger::loader::model::gltf_model::{AlphaMode, GltfModel, ModelMaterial, ModelPrimitive, Skeleton};
+use shagger::loader::model::gltf_model::{GltfModel, ModelMaterial, ModelPrimitive, Skeleton};
 use shagger::rendering::glam::{DVec3, EulerRot, Mat4, Quat, Vec3};
 use shagger::rendering::gpu::Gpu;
 use shagger::rendering::model_renderer::{ModelDraw, ModelHandle, ModelMaterialMode, ModelRenderer};
@@ -369,18 +370,9 @@ impl GibRenderer {
         let model = GltfModel {
             primitives: vec![shard_primitive()],
             materials: vec![ModelMaterial {
-                name: "gib_mat".to_owned(),
-                base_color: [1.0; 4],
-                base_color_image: None,
                 metallic: 0.0,
-                roughness: 1.0,
-                metallic_roughness_image: None,
-                normal_image: None,
-                emissive: [0.0; 3],
-                emissive_image: None,
-                alpha_mode: AlphaMode::Opaque,
-                alpha_cutoff: 0.5,
                 double_sided: true,
+                ..model_material("gib_mat")
             }],
             images: Vec::new(),
             attachment_points: Default::default(),

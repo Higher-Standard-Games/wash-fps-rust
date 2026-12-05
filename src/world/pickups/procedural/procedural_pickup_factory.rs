@@ -12,10 +12,11 @@
 use std::collections::HashMap;
 use std::io::Cursor;
 
+use crate::world::model_material::model_material;
 use shagger::babylon::materials::standard_material::StandardMaterialParams;
 use shagger::babylon::materials::texture::get_texture_matrix;
 use shagger::babylon::meshes::vertex_data::VertexData;
-use shagger::loader::model::gltf_model::{AlphaMode, GltfModel, ModelImage, ModelMaterial, ModelPrimitive, Skeleton};
+use shagger::loader::model::gltf_model::{GltfModel, ModelImage, ModelMaterial, ModelPrimitive, Skeleton};
 use shagger::loader::pk3::pk3_loader::Pk3Loader;
 use shagger::rendering::glam::{DMat3, DMat4, DVec3, Mat4, Vec3};
 use shagger::rendering::gpu::Gpu;
@@ -181,18 +182,9 @@ fn upload_recipe(
             _ => None,
         };
         materials.push(ModelMaterial {
-            name: format!("{i}"),
-            base_color: [1.0; 4],
             base_color_image: image,
             metallic: 0.0,
-            roughness: 1.0,
-            metallic_roughness_image: None,
-            normal_image: None,
-            emissive: [0.0; 3],
-            emissive_image: None,
-            alpha_mode: AlphaMode::Opaque,
-            alpha_cutoff: 0.5,
-            double_sided: false,
+            ..model_material(format!("{i}"))
         });
         modes.push(material_params(set, recipe, part.material));
         let data = set.geometry(part.proto).expect("a visual part has its prototype");
@@ -203,18 +195,9 @@ fn upload_recipe(
     for (data, material) in build_transient_shapes(&visual.transient_options()).pieces {
         let i = primitives.len();
         materials.push(ModelMaterial {
-            name: format!("{i}"),
-            base_color: [1.0; 4],
-            base_color_image: None,
             metallic: 0.0,
-            roughness: 1.0,
-            metallic_roughness_image: None,
-            normal_image: None,
-            emissive: [0.0; 3],
-            emissive_image: None,
-            alpha_mode: AlphaMode::Opaque,
-            alpha_cutoff: 0.5,
             double_sided: true,
+            ..model_material(format!("{i}"))
         });
         modes.push(transient_material(match material {
             TransientMaterial::Bright => tints[0],

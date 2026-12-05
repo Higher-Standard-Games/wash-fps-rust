@@ -989,8 +989,11 @@ shagger_shared = { git = "https://github.com/Higher-Standard-Games/shagger", rev
 
 A developer working on both clones them side by side and adds a local
 `[patch]` in an untracked `.cargo/config.toml`. CI builds `wash-fps-rust`
-against the pinned revision, and also against `shagger`'s `main` branch, which
-shows engine changes that break the game before the pin moves.
+against the pinned revision, and also against `shagger`'s `main` and `staging`
+branches, which show engine changes that break the game before the pin moves.
+Washoi builds engine structs with `..Default::default()` (or, for
+`ModelMaterial` until the pin has its `Default`, from
+`world::model_material`), so a field SHAGGER adds does not break it.
 
 The golden vectors (18.6) and the `sim:dump` harness (19.7) are produced by
 TypeScript in SHAG and wash-fps. Each Rust repository pins the TypeScript

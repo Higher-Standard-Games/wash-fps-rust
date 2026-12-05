@@ -3,4 +3,5 @@
 
 pub mod entity_manager;
 pub mod fps_pickup;
+pub mod model_material;
 pub mod pickups;
