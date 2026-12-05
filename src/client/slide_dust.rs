@@ -9,6 +9,7 @@
 //! is a xorshift here: the dust is cosmetic and never reaches the
 //! simulation.
 
+use crate::world::model_material::model_material;
 use shagger::babylon::materials::standard_material::StandardMaterialParams;
 use shagger::babylon::meshes::mesh_builder::create_box;
 use shagger::babylon::meshes::vertex_data::{VertexData, babylon_local_matrix};
@@ -288,18 +289,9 @@ impl SlideDustRenderer {
             primitives: faces.iter().map(|(p, _)| p.clone()).collect(),
             materials: (0..faces.len())
                 .map(|i| ModelMaterial {
-                    name: format!("slide-dust-{i}"),
-                    base_color: [1.0; 4],
-                    base_color_image: None,
                     metallic: 0.0,
-                    roughness: 1.0,
-                    metallic_roughness_image: None,
-                    normal_image: None,
-                    emissive: [0.0; 3],
-                    emissive_image: None,
                     alpha_mode: AlphaMode::Blend,
-                    alpha_cutoff: 0.5,
-                    double_sided: false,
+                    ..model_material(format!("slide-dust-{i}"))
                 })
                 .collect(),
             images: Vec::new(),

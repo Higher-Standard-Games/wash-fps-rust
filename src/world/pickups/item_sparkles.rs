@@ -9,6 +9,7 @@
 
 use std::io::Cursor;
 
+use crate::world::model_material::model_material;
 use shagger::babylon::materials::standard_material::{StandardAlphaMode, StandardMaterialParams, TextureUse};
 use shagger::loader::model::gltf_model::{AlphaMode, GltfModel, ModelImage, ModelMaterial, ModelPrimitive, Skeleton};
 use shagger::rendering::glam::{DMat3, DVec3, Mat4, Vec3};
@@ -233,18 +234,11 @@ pub fn upload_sparkle_quad(gpu: &Gpu, models: &mut ModelRenderer) -> ModelHandle
             skin: None,
         }],
         materials: vec![ModelMaterial {
-            name: "item_sparkle".to_owned(),
-            base_color: [1.0; 4],
             base_color_image: Some(0),
             metallic: 0.0,
-            roughness: 1.0,
-            metallic_roughness_image: None,
-            normal_image: None,
-            emissive: [0.0; 3],
-            emissive_image: None,
             alpha_mode: AlphaMode::Blend,
-            alpha_cutoff: 0.5,
             double_sided: true,
+            ..model_material("item_sparkle")
         }],
         images: vec![ModelImage {
             name: "item_sparkle_dot.png".to_owned(),

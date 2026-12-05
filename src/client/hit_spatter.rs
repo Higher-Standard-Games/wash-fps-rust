@@ -13,11 +13,12 @@
 //! fixed cap on pieces and splats, the oldest giving way. Babylon's thin
 //! instances become one draw a piece of a shared unlit mesh per shade.
 
+use crate::world::model_material::model_material;
 use shagger::babylon::materials::standard_material::StandardMaterialParams;
 use shagger::babylon::meshes::mesh_builder::create_box;
 use shagger::babylon::meshes::vertex_data::{VertexData, babylon_local_matrix};
 use shagger::core::cvar::{CvarOptions, CvarType, Cvars};
-use shagger::loader::model::gltf_model::{AlphaMode, GltfModel, ModelMaterial, Skeleton};
+use shagger::loader::model::gltf_model::{GltfModel, ModelMaterial, Skeleton};
 use shagger::rendering::glam::{DVec3, Vec3};
 use shagger::rendering::gpu::Gpu;
 use shagger::rendering::model_renderer::{ModelDraw, ModelHandle, ModelMaterialMode, ModelRenderer};
@@ -453,18 +454,9 @@ impl HitSpatterRenderer {
             primitives,
             materials: (0..colors.len())
                 .map(|i| ModelMaterial {
-                    name: format!("hitspatter-{i}"),
-                    base_color: [1.0; 4],
-                    base_color_image: None,
                     metallic: 0.0,
-                    roughness: 1.0,
-                    metallic_roughness_image: None,
-                    normal_image: None,
-                    emissive: [0.0; 3],
-                    emissive_image: None,
-                    alpha_mode: AlphaMode::Opaque,
-                    alpha_cutoff: 0.5,
                     double_sided: true,
+                    ..model_material(format!("hitspatter-{i}"))
                 })
                 .collect(),
             images: Vec::new(),

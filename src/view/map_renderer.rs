@@ -258,7 +258,8 @@ pub fn shag_image_processing() -> ImageProcessingConfiguration {
             blend_mode: VignetteBlendMode::Multiply,
             ..Vignette::default()
         }),
-        color_matrix: None,
+        // Babylon's other defaults: no tone mapping, no colour matrix.
+        ..ImageProcessingConfiguration::default()
     }
 }
 

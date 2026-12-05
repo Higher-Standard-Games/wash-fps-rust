@@ -13,6 +13,7 @@
 //! `disableLighting` draws the same. The material's `zOffset` -2 has no
 //! counterpart on a model draw: the lift keeps it off the floor.
 
+use crate::world::model_material::model_material;
 use shagger::babylon::materials::standard_material::{StandardMaterialParams, TextureUse};
 use shagger::babylon::meshes::vertex_data::{VertexData, babylon_local_matrix};
 use shagger::loader::model::gltf_model::{AlphaMode, GltfModel, ModelMaterial, Skeleton};
@@ -134,18 +135,11 @@ impl BombFloorDecal {
         let model = GltfModel {
             primitives: vec![primitive("bomb_floor", &disc, 0, 0)],
             materials: vec![ModelMaterial {
-                name: "bomb_floor_mat".to_owned(),
-                base_color: [1.0; 4],
                 base_color_image: image.is_some().then_some(0),
                 metallic: 0.0,
-                roughness: 1.0,
-                metallic_roughness_image: None,
-                normal_image: None,
-                emissive: [0.0; 3],
-                emissive_image: None,
                 alpha_mode: AlphaMode::Blend,
-                alpha_cutoff: 0.5,
                 double_sided: true,
+                ..model_material("bomb_floor_mat")
             }],
             images: image.into_iter().collect(),
             attachment_points: Default::default(),
