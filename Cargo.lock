@@ -3261,8 +3261,8 @@ dependencies = [
 
 [[package]]
 name = "shagger"
-version = "0.0.1"
-source = "git+https://github.com/Higher-Standard-Games/shagger?rev=841e0325127a6bae11470df1b01de1816cd461d9#841e0325127a6bae11470df1b01de1816cd461d9"
+version = "1.1.0"
+source = "git+https://github.com/Higher-Standard-Games/shagger?rev=3789b6349abb0364dc1f3456c15be4b5c9098f97#3789b6349abb0364dc1f3456c15be4b5c9098f97"
 dependencies = [
  "block_compression",
  "bytemuck",
@@ -3306,8 +3306,8 @@ dependencies = [
 
 [[package]]
 name = "shagger_shared"
-version = "0.0.1"
-source = "git+https://github.com/Higher-Standard-Games/shagger?rev=841e0325127a6bae11470df1b01de1816cd461d9#841e0325127a6bae11470df1b01de1816cd461d9"
+version = "1.1.0"
+source = "git+https://github.com/Higher-Standard-Games/shagger?rev=3789b6349abb0364dc1f3456c15be4b5c9098f97#3789b6349abb0364dc1f3456c15be4b5c9098f97"
 dependencies = [
  "flate2",
  "libm",
