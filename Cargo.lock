@@ -3973,7 +3973,7 @@ dependencies = [
 
 [[package]]
 name = "washoi"
-version = "1.0.5"
+version = "1.1.0"
 dependencies = [
  "base64",
  "flate2",
@@ -3990,7 +3990,7 @@ dependencies = [
 
 [[package]]
 name = "washoi_movement"
-version = "1.0.5"
+version = "1.1.0"
 dependencies = [
  "shagger_shared",
 ]

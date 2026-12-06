@@ -2764,10 +2764,11 @@ whole areas rather than single items. 0.2.0 closes them in two steps.
 
 ## 24. Progress log
 
-### 1.0.5: on SHAGGER 1.1.0 (December 6, 2026)
+### 1.1.0: on SHAGGER 1.1.0 (December 6, 2026)
 
-Washoi moves onto SHAGGER 1.1.0, the engine's first numbered release:
-staging, with main merged in, promoted to main as 3789b63. The release
+Washoi moves onto SHAGGER 1.1.0, the engine's first numbered release
+(staging, with main merged in, promoted to main as 3789b63), and takes
+the same number so the native client, SHAG and SHAGGER line up. The release
 brings the ports of SHAG's game modules, watercolour and HD-2D, all opt-in
 and off for Washoi, so nothing changes on screen: renders of every shipped
 map from two spawns are pixel-identical to 1.0.4 on lavapipe. The one code
