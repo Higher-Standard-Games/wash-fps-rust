@@ -466,17 +466,23 @@ impl ApplicationHandler for App {
         {
             // `m_sensitivity`, and `cl_ads_sensitivity`'s share while aiming
             // (the browser eases it in with the aim; this takes it whole).
-            let sensitivity = with_cvars(|c| {
+            // `m_invert 1` inverts vertical look, as `applyLookDelta` does.
+            // TODO: use shagger's `camera::camera_input_handler::look_delta`
+            // once the pin reaches a SHAGGER that has it (and registers
+            // `m_invert`; until then the cvar is unknown and reads 0).
+            let (sensitivity, invert) = with_cvars(|c| {
                 let ads = if self.aiming {
                     movement_var(c, "cl_ads_sensitivity")
                 } else {
                     1.0
                 };
-                BASE_SENSITIVITY * movement_var(c, "m_sensitivity") * ads
-            }) as f32;
+                let invert = if c.get_bool("m_invert") { -1.0 } else { 1.0 };
+                (BASE_SENSITIVITY * movement_var(c, "m_sensitivity") * ads, invert)
+            });
+            let sensitivity = sensitivity as f32;
             self.camera.yaw += delta.0 as f32 * sensitivity;
             let limit = std::f32::consts::FRAC_PI_2 - 0.01;
-            self.camera.pitch = (self.camera.pitch + delta.1 as f32 * sensitivity).clamp(-limit, limit);
+            self.camera.pitch = (self.camera.pitch + delta.1 as f32 * sensitivity * invert).clamp(-limit, limit);
         }
     }
 
