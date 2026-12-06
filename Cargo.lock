@@ -3261,8 +3261,8 @@ dependencies = [
 
 [[package]]
 name = "shagger"
-version = "0.0.1"
-source = "git+https://github.com/Higher-Standard-Games/shagger?rev=a665b5b6bd8343ead27706dfaaef7f982bc1c122#a665b5b6bd8343ead27706dfaaef7f982bc1c122"
+version = "1.1.0"
+source = "git+https://github.com/Higher-Standard-Games/shagger?rev=3789b6349abb0364dc1f3456c15be4b5c9098f97#3789b6349abb0364dc1f3456c15be4b5c9098f97"
 dependencies = [
  "block_compression",
  "bytemuck",
@@ -3274,6 +3274,7 @@ dependencies = [
  "futures-util",
  "gilrs",
  "glam 0.34.2",
+ "half",
  "image",
  "lewton",
  "libc",
@@ -3292,6 +3293,10 @@ dependencies = [
  "swash",
  "tokio",
  "tokio-tungstenite",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "web-time",
  "webpki-roots 1.0.11",
  "wgpu",
  "windows-sys 0.61.2",
@@ -3301,10 +3306,11 @@ dependencies = [
 
 [[package]]
 name = "shagger_shared"
-version = "0.0.1"
-source = "git+https://github.com/Higher-Standard-Games/shagger?rev=a665b5b6bd8343ead27706dfaaef7f982bc1c122#a665b5b6bd8343ead27706dfaaef7f982bc1c122"
+version = "1.1.0"
+source = "git+https://github.com/Higher-Standard-Games/shagger?rev=3789b6349abb0364dc1f3456c15be4b5c9098f97#3789b6349abb0364dc1f3456c15be4b5c9098f97"
 dependencies = [
  "flate2",
+ "libm",
 ]
 
 [[package]]
