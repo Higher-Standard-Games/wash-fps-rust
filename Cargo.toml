@@ -48,8 +48,8 @@ exclude = ["shagger-main"]
 # The pinned engine revision, one line for both crates: washoi and
 # washoi_movement must build on the same shagger_shared.
 [workspace.dependencies]
-shagger = { git = "https://github.com/Higher-Standard-Games/shagger", rev = "42224c65467894868f5d94d27be7605481205010" }
-shagger_shared = { git = "https://github.com/Higher-Standard-Games/shagger", rev = "42224c65467894868f5d94d27be7605481205010" }
+shagger = { git = "https://github.com/Higher-Standard-Games/shagger", rev = "4909470c85dbcc70f29548c89ee9ba9ccdeb3d4d" }
+shagger_shared = { git = "https://github.com/Higher-Standard-Games/shagger", rev = "4909470c85dbcc70f29548c89ee9ba9ccdeb3d4d" }
 
 [lints.rust]
 unsafe_code = "deny"
